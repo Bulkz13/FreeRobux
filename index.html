@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<style>
+  body {
+     background-image: url('0cbc6a55-79f1-4060-8172-757e648e9d76.jpg'); 
+    background-size: cover; 
+    background-attachment: fixed; 
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+</style>
+
+<style>
+  body {
+
+    /* --- NEW STUFF BELOW --- */
+    color: white; /* Makes all text white */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Clean, modern fonts */
+    text-align: center; /* Centers your title and buttons for better vibes */
+  }
+
+  h1 {
+    font-size: 100px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.8); /* Adds a glow/shadow so it pops */
+    margin-top: 50px;
+  }
+</style>
+
+<body>
+    <h1>FREE ROBUX!!!</h1>
+    <div>
+       
+        <style>
+    @keyframes breathe {
+        0% { box-shadow: 0 0 10px #00ff00; transform: scale(1); }
+        50% { box-shadow: 0 0 35px #00ff00; transform: scale(1.08); }
+        100% { box-shadow: 0 0 10px #00ff00; transform: scale(1); }
+    }
+</style>
+
+<style>
+    @keyframes breathe {
+        0% { box-shadow: 0 0 10px #00ff00; transform: scale(1); }
+        50% { box-shadow: 0 0 30px #00ff00; transform: scale(1.05); }
+        100% { box-shadow: 0 0 10px #00ff00; transform: scale(1); }
+    }
+    
+    .prank-wrapper {
+        max-width: 400px;
+        margin: 40px auto;
+        padding: 25px;
+        background: rgba(10, 10, 10, 0.85);
+        border: 1px solid #333;
+        border-radius: 20px;
+        text-align: center;
+        font-family: sans-serif;
+        position: relative;
+        z-index: 100; /* Ensures it stays above the raining icons */
+    }
+
+    .user-input {
+        width: 100%;
+        padding: 15px;
+        margin-bottom: 20px;
+        background: #000;
+        border: 1px solid #444;
+        border-radius: 10px;
+        color: #00ff00;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+        box-sizing: border-box;
+    }
+
+    .user-input:focus { border-color: #00ff00; }
+
+    .breathing-btn {
+        animation: breathe 2s infinite ease-in-out;
+        background-color: #00ff00;
+        color: black;
+        width: 100%;
+        padding: 18px;
+        font-size: 20px;
+        font-weight: bold;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        text-transform: uppercase;
+    }
+</style>
+
+<div class="prank-wrapper">
+    <div id="setup-area">
+        <input type="text" id="target-user" class="user-input" placeholder="Enter Roblox Username">
+        <button onclick="startTheChaos()" class="breathing-btn">Generate Robux</button>
+    </div>
+
+    <div id="loading-area" style="display: none;">
+        <p id="status" style="color: #00ff00; font-weight: bold; margin-bottom: 15px;">INITIALIZING...</p>
+        <div style="width: 100%; height: 12px; background: #222; border-radius: 6px; overflow: hidden; border: 1px solid #444;">
+            <div id="fill-bar" style="width: 0%; height: 100%; background: #00ff00; box-shadow: 0 0 15px #00ff00; transition: width 5s linear;"></div>
+        </div>
+        <p id="percent-val" style="color: white; margin-top: 10px; font-size: 14px;">0%</p>
+    </div>
+</div>
+
+<video id="scare-vid" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: black; z-index: 99999; object-fit: cover;">
+    <source src="Video%20Project%201.mp4" type="video/mp4">
+</video>
+
+<script>
+function startTheChaos() {
+    const username = document.getElementById('target-user').value;
+    
+    // Check if input is empty
+    if (!username || username.trim() === "") { 
+        alert("Please enter a username!"); 
+        return; 
+    }
+
+    // 1. Swap the UI
+    document.getElementById('setup-area').style.display = 'none';
+    document.getElementById('loading-area').style.display = 'block';
+    document.getElementById('status').innerText = "CONNECTING TO: " + username.toUpperCase();
+
+    // 2. Start the Progress Bar
+    setTimeout(() => { 
+        document.getElementById('fill-bar').style.width = '100%'; 
+    }, 50);
+
+    // 3. The Percentage Counter Logic
+    let count = 0;
+    const interval = setInterval(() => {
+        count++;
+        document.getElementById('percent-val').innerText = count + "%";
+        
+        if (count === 40) document.getElementById('status').innerText = "SEARCHING DATABASE...";
+        if (count === 80) document.getElementById('status').innerText = "INJECTING ROBUX...";
+        
+        if (count >= 100) {
+            clearInterval(interval);
+            executeJumpscare();
+        }
+    }, 50); // This makes it exactly 5 seconds
+
+    function executeJumpscare() {
+        const video = document.getElementById('scare-vid');
+        const doc = document.documentElement;
+
+        // Force Fullscreen
+        if (doc.requestFullscreen) { doc.requestFullscreen(); }
+        else if (doc.webkitRequestFullscreen) { doc.webkitRequestFullscreen(); }
+        
+        // Reveal and Play
+        video.style.display = 'block';
+        video.play().catch(e => {
+            console.log("Autoplay blocked, forcing play.");
+            video.muted = false;
+            video.play();
+        });
+    }
+}
+</script>
+
+<style>
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(720deg); } /* Extra spinning! */
+  }
+  .robux-rain {
+    position: fixed;
+    top: -80px;
+    z-index: -1;
+    animation: fall linear infinite;
+    pointer-events: none;
+    opacity: 0.8; /* Makes them slightly see-through for a better aesthetic */
+  }
+</style>
+
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 2%; width: 40px; animation-duration: 3s; animation-delay: 0s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 12%; width: 55px; animation-duration: 4s; animation-delay: 1.5s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 22%; width: 30px; animation-duration: 2.5s; animation-delay: 0.5s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 32%; width: 50px; animation-duration: 3.5s; animation-delay: 2s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 42%; width: 45px; animation-duration: 3s; animation-delay: 1s;">
+
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 52%; width: 60px; animation-duration: 4.5s; animation-delay: 0.2s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 62%; width: 35px; animation-duration: 2.8s; animation-delay: 1.8s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 72%; width: 55px; animation-duration: 4s; animation-delay: 0.7s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 82%; width: 40px; animation-duration: 3.2s; animation-delay: 2.5s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 92%; width: 50px; animation-duration: 3.8s; animation-delay: 1.2s;">
+
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 18%; width: 25px; animation-duration: 2s; animation-delay: 3s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 58%; width: 25px; animation-duration: 2.2s; animation-delay: 4s;">
+<img src="Robux_2019_Logo_gold.svg.png" class="robux-rain" style="left: 88%; width: 25px; animation-duration: 1.8s; animation-delay: 2s;">
+</div>
+
+
+
+<div id="notif-box" style="position: fixed; bottom: 20px; left: 20px; background-color: #1a1a1a; color: white; padding: 15px; border-radius: 10px; border-left: 5px solid #00ff00; font-family: sans-serif; box-shadow: 0px 5px 15px rgba(0,0,0,0.5); z-index: 9999; width: 250px; opacity: 0; transition: opacity 1s ease-in-out;">
+    <span style="color: #00ff00; font-weight: bold;">✔ Recent Activity</span>
+    <br>
+    <p id="notif-text" style="margin: 5px 0 0 0; font-size: 14px;"></p>
+</div>
+
+<div id="notif-box" style="position: fixed; bottom: 20px; left: 20px; background-color: #1a1a1a; color: white; padding: 15px; border-radius: 10px; border-left: 5px solid #00ff00; font-family: sans-serif; box-shadow: 0px 5px 15px rgba(0,0,0,0.5); z-index: 9999; width: 260px; opacity: 0; transition: opacity 1s ease-in-out;">
+    <span style="color: #00ff00; font-weight: bold;">✔ Recent Activity</span>
+    <br>
+    <p id="notif-text" style="margin: 5px 0 0 0; font-size: 14px;"></p>
+</div>
+
+<script>
+    const box = document.getElementById('notif-box');
+    const text = document.getElementById('notif-text');
+    
+    // List of fake users
+    const users = ["Fer999fann", "GrowAGarden0890", "Psxalt001", "Riotplaysthis", "Hanji_pro6969", "Ishowspeedian", "rip_luffy67"];
+
+    function showNotif() {
+        // 1. Pick a random user
+        const user = users[Math.floor(Math.random() * users.length)];
+        
+        // 2. Generate a random amount (between 1,000 and 100,000)
+        // We multiply by 1000 to keep it in "even" numbers like 45,000
+        const randomAmount = (Math.floor(Math.random() * 99) + 1) * 1000;
+        
+        // 3. Update the text with the random amount
+        text.innerHTML = 'User <span style="color: #00ff00;">' + user + '</span> generated <b>' + randomAmount.toLocaleString() + ' Robux</b>!';
+        
+        // 4. Show the box (Fade In)
+        box.style.opacity = '1';
+        
+        // 5. Hide it after 5 seconds
+        setTimeout(() => {
+            box.style.opacity = '0';
+        }, 5000); 
+    }
+
+    // Set the loop (9 seconds total cycle)
+    setInterval(showNotif, 9000);
+    
+    // Initial start
+    setTimeout(showNotif, 2000);
+</script>
+
+<div style="position: fixed; bottom: 20px; right: 20px; background-color: rgba(0, 0, 0, 0.8); color: white; padding: 10px 15px; border-radius: 20px; font-family: sans-serif; font-size: 13px; border: 1px solid #00ff00; z-index: 10000; display: flex; align-items: center;">
+    <span style="height: 8px; width: 8px; background-color: #00ff00; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 8px #00ff00;"></span>
+    <span id="visitor-count" style="font-weight: bold; color: #00ff00; margin-right: 4px;">1284</span> people online
+</div>
+
+<script>
+    // This part handles the "Live" number changes
+    setInterval(function() {
+        const countElement = document.getElementById('visitor-count');
+        let currentCount = parseInt(countElement.innerText.replace(',', ''));
+        
+        // Randomly add or subtract between 1 and 3 people
+        const change = Math.floor(Math.random() * 7) - 3; 
+        let newCount = currentCount + change;
+        
+        // Keep the number looking busy (don't let it drop too low)
+        if (newCount < 1200) newCount = 1250;
+        
+        // Update the text on your screen
+        countElement.innerText = newCount.toLocaleString();
+    }, 3000); // Changes every 3 seconds
+</script>
+
+<div style="max-width: 800px; margin: 50px auto; padding: 20px; font-family: sans-serif; color: white;">
+    <h2 style="text-align: center; color: #00ff00; letter-spacing: 2px; font-size: 24px; margin-bottom: 30px;">REAL-TIME REVIEWS</h2>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid #333;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #00ff00; font-weight: bold;">F</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 14px;">Fer999fann</div>
+                    <div style="color: #ffb400; font-size: 12px;">★★★★★</div>
+                </div>
+            </div>
+            <p style="color: #bbb; font-size: 13px; line-height: 1.5;">"Legit guys! I was scared it was a scam but I just got 50k Robux. Tysm!!"</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid #333;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #00ff00; font-weight: bold;">R</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 14px;">Riotplaysthis</div>
+                    <div style="color: #ffb400; font-size: 12px;">★★★★★</div>
+                </div>
+            </div>
+            <p style="color: #bbb; font-size: 13px; line-height: 1.5;">"Took about 5 minutes for the injection to finish but it actually worked lol. Spending time!"</p>
+        </div>
+
+        <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; border: 1px solid #333;">
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                <div style="width: 40px; height: 40px; background: #444; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #00ff00; font-weight: bold;">H</div>
+                <div>
+                    <div style="font-weight: bold; font-size: 14px;">Hanji_pro6969</div>
+                    <div style="color: #ffb400; font-size: 12px;">★★★★★</div>
+                </div>
+            </div>
+            <p style="color: #bbb; font-size: 13px; line-height: 1.5;">"My friend told me about this site. Best thing ever. Using it for my alt account next."</p>
+        </div>
+
+    </div>
+    
+    <p style="text-align: center; color: #666; font-size: 12px; margin-top: 30px;">Showing 3 of 12,842 verified reviews</p>
+</div>
+
+<div style="margin-top: 30px; display: flex; justify-content: center; gap: 20px; opacity: 0.8;">
+    
+    <div style="text-align: center; color: #aaaaaa; font-family: sans-serif; font-size: 10px;">
+        <div style="color: #00ff00; font-size: 18px;">✔</div>
+        VERIFIED
+    </div>
+
+    <div style="text-align: center; color: #aaaaaa; font-family: sans-serif; font-size: 10px;">
+        <div style="color: #00ff00; font-size: 18px;">🔒</div>
+        SSL SECURE
+    </div>
+
+    <div style="text-align: center; color: #aaaaaa; font-family: sans-serif; font-size: 10px;">
+        <div style="color: #00ff00; font-size: 18px;">2026</div>
+        UPDATED
+    </div>
+
+    <div style="text-align: center; color: #aaaaaa; font-family: sans-serif; font-size: 10px;">
+        <div style="color: #00ff00; font-size: 18px;">🛡</div>
+        NO VIRUS
+    </div>
+    
+
+    
+
+    
+</div>
+</script>
+</div>
+</html>
